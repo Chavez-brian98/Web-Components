@@ -4,7 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "test": "node tests/verify.js"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
 }

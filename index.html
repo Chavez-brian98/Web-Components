@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web-Components — Sistema de Diseño Escalable</title>
+  <link id="active-template-theme" rel="stylesheet" href="./templates/01-corporate-blue/theme.css" />
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+<body class="min-h-screen bg-bg text-text antialiased">
+  <header class="border-b border-border bg-surface">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Sistema de Diseño &amp; Catálogo</h1>
+        <p id="template-description" class="text-sm text-text-muted">Cargando plantilla...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="template-select" class="text-sm font-medium">Plantilla:</label>
+        <select id="template-select" class="px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary"></select>
+        <button id="theme-toggle" type="button" aria-pressed="false" class="px-3 py-2 rounded-md border border-border bg-secondary text-secondary-contrast hover:bg-secondary-hover text-sm font-medium transition">
+          Tema oscuro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <!-- Tipografía y Paleta -->
+    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
+      <h2 class="text-lg font-semibold">Tipografía y Paleta de Colores</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <p class="text-2xl font-bold">Encabezado 2XL (Bold)</p>
+          <p class="text-lg font-semibold">Subtítulo LG (Semibold)</p>
+          <p class="text-base">Texto base de lectura regular.</p>
+          <p class="text-sm text-text-muted">Texto secundario / ayuda (Muted).</p>
+          <p class="text-xs font-mono text-text-muted">Código monoespaciado XS</p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-md bg-primary text-primary-contrast font-medium">Primary</div>
+          <div class="p-3 rounded-md bg-secondary text-secondary-contrast font-medium">Secondary</div>
+          <div class="p-3 rounded-md bg-danger text-danger-contrast font-medium">Danger</div>
+          <div class="p-3 rounded-md bg-success text-primary-contrast font-medium">Success</div>
+          <div class="p-3 rounded-md bg-warning text-primary-contrast font-medium">Warning</div>
+          <div class="p-3 rounded-md bg-surface-subtle border border-border text-text font-medium">Surface</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botones y Badges -->
+    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
+      <h2 class="text-lg font-semibold">Botones y Badges</h2>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" class="px-4 py-2 rounded-md bg-primary text-primary-contrast hover:bg-primary-hover text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Primary</button>
+        <button type="button" class="px-4 py-2 rounded-md bg-secondary text-secondary-contrast hover:bg-secondary-hover text-sm font-medium">Secondary</button>
+        <button type="button" class="px-4 py-2 rounded-md border border-border bg-transparent hover:bg-surface-subtle text-sm font-medium">Ghost</button>
+        <button type="button" class="px-4 py-2 rounded-md bg-danger text-danger-contrast hover:bg-danger-hover text-sm font-medium">Danger</button>
+        <button type="button" disabled class="px-4 py-2 rounded-md bg-secondary text-text-muted opacity-50 cursor-not-allowed text-sm font-medium">Disabled</button>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-subtle border border-border">Neutral</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary text-primary-contrast">Activo</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-success text-primary-contrast">Completado</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning text-primary-contrast">Pendiente</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-danger text-danger-contrast">Error</span>
+      </div>
+    </section>
+
+    <!-- Inputs y Pickers -->
+    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
+      <h2 class="text-lg font-semibold">Inputs, Combobox y Datepicker</h2>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="space-y-1">
+          <label for="input-demo" class="block text-sm font-medium">Nombre del sistema</label>
+          <input id="input-demo" type="text" placeholder="Ej. Portal Clientes" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <p class="text-xs text-text-muted">Texto de ayuda del campo.</p>
+        </div>
+        <div class="space-y-1 relative">
+          <label for="combo-input" class="block text-sm font-medium">Combobox (Categoría)</label>
+          <input id="combo-input" type="text" placeholder="Filtrar categoría..." autocomplete="off" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <ul id="combo-list" hidden class="absolute z-10 mt-1 w-full rounded-md border border-border bg-surface shadow-md max-h-40 overflow-auto text-sm">
+            <li data-combo-option class="px-3 py-2 hover:bg-surface-subtle cursor-pointer">ERP / Finanzas</li>
+            <li data-combo-option class="px-3 py-2 hover:bg-surface-subtle cursor-pointer">E-Commerce</li>
+            <li data-combo-option class="px-3 py-2 hover:bg-surface-subtle cursor-pointer">CRM / Ventas</li>
+            <li id="combo-empty" hidden class="px-3 py-2 text-text-muted">Sin coincidencias</li>
+          </ul>
+        </div>
+        <div class="space-y-1">
+          <label for="date-demo" class="block text-sm font-medium">Datepicker</label>
+          <input id="date-demo" type="date" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla y Registro de Tablas (02-estado-vacio-tabla.md) -->
+    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2 class="text-lg font-semibold">Registro de Componentes (Tabla)</h2>
+        <div class="flex items-center gap-2">
+          <label for="table-search" class="sr-only">Buscar en tabla</label>
+          <input id="table-search" type="search" placeholder="Buscar componente o estado..." class="px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button id="clear-search" type="button" hidden class="px-3 py-2 rounded-md border border-border bg-secondary text-secondary-contrast text-sm">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-md border border-border">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-surface-subtle border-b border-border text-text-muted">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-medium">Componente</th>
+              <th scope="col" class="px-4 py-3 font-medium">Categoría</th>
+              <th scope="col" class="px-4 py-3 font-medium">Estado</th>
+              <th scope="col" class="px-4 py-3 font-medium">Versión</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-table-body" class="divide-y divide-border">
+            <tr data-row>
+              <td class="px-4 py-3 font-medium">Botón Primario</td>
+              <td class="px-4 py-3 text-text-muted">Acciones</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-primary-contrast">Listo</span></td>
+              <td class="px-4 py-3 font-mono text-xs">v1.0</td>
+            </tr>
+            <tr data-row>
+              <td class="px-4 py-3 font-medium">Combobox</td>
+              <td class="px-4 py-3 text-text-muted">Pickers</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-primary-contrast">Listo</span></td>
+              <td class="px-4 py-3 font-mono text-xs">v1.0</td>
+            </tr>
+            <tr data-row>
+              <td class="px-4 py-3 font-medium">Datepicker</td>
+              <td class="px-4 py-3 text-text-muted">Pickers</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-primary-contrast">Listo</span></td>
+              <td class="px-4 py-3 font-mono text-xs">v1.0</td>
+            </tr>
+            <tr data-row>
+              <td class="px-4 py-3 font-medium">Tabla con Estado Vacío</td>
+              <td class="px-4 py-3 text-text-muted">Datos</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-primary text-primary-contrast">Activo</span></td>
+              <td class="px-4 py-3 font-mono text-xs">v1.0</td>
+            </tr>
+            <tr id="table-empty-row" hidden>
+              <td colspan="4" class="px-4 py-6 text-center">
+                <div role="status" aria-live="polite" class="space-y-3">
+                  <p class="text-sm text-text-muted">No se encontraron registros que coincidan con tu búsqueda.</p>
+                  <button id="empty-clear-search" type="button" class="px-3 py-1.5 rounded-md bg-secondary text-secondary-contrast hover:bg-secondary-hover text-xs font-medium">Limpiar filtro</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Iconos -->
+    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
+      <h2 class="text-lg font-semibold">Galería de Iconos (SVG Inline)</h2>
+      <div id="icons-gallery" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3"></div>
+    </section>
+  </main>
+
+  <script src="./templates/registry.js"></script>
+  <script src="./src/icons.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
