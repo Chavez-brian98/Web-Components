@@ -11,6 +11,7 @@ Este repositorio (`Web-Components`) sigue un flujo **Spec-Driven Design (SDD)** 
 - `ui-ux.md`: Diseño visual, tokens, tipografía, espaciados, estados y accesibilidad del DOM.
 - `qa-funcionalidad.md`: Comportamiento real en JS/DOM, eventos, casos borde, errores y validación funcional.
 - `auditor-instrucciones.md`: Cumplimiento estricto de `GEMINI.md`, `01_INSTRUCCIONES.md` y la spec activa.
+- `seguridad.md`: Verificación de `.gitignore`, ausencia de claves/secretos hardcodeados y archivos sensibles.
 - `supervisor-agentes.md`: Alcance de cada rol, calidad de los handoffs, ausencia de trabajo simulado o incompleto y cierre del ciclo.
 
 ## Regla de ejecución

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexium — Formulario de Expediente</title>
+  <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="../../../dist/output.css" />
+</head>
+<body class="min-h-screen bg-bg text-text antialiased p-6">
+  <div class="max-w-2xl mx-auto p-6 rounded-2xl border border-border bg-surface shadow-sm space-y-6">
+    <div class="flex items-center justify-between border-b border-border pb-4">
+      <div>
+        <h1 id="form-title" class="text-[24px] font-bold">Nuevo Expediente</h1>
+        <p class="text-xs text-text-muted">Lexium — Legal SaaS (El Salvador)</p>
+      </div>
+      <a href="../../../index.html" class="px-3 py-2 rounded-xl border border-border bg-secondary text-secondary-contrast hover:bg-secondary-hover text-xs font-medium transition">Volver al catálogo</a>
+    </div>
+
+    <form id="standalone-case-form" class="grid sm:grid-cols-2 gap-4">
+      <div class="space-y-1">
+        <label for="f-id" class="block text-xs font-medium">N° Expediente</label>
+        <input id="f-id" type="text" required placeholder="EXP-2026-0201" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+      </div>
+      <div class="space-y-1">
+        <label for="f-client" class="block text-xs font-medium">Cliente</label>
+        <input id="f-client" type="text" required placeholder="Nombre o razón social" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+      </div>
+      <div class="space-y-1 sm:col-span-2">
+        <label for="f-court" class="block text-xs font-medium">Juzgado / Tribunal (SV)</label>
+        <input id="f-court" type="text" required placeholder="Juzgado 1° de lo Civil y Mercantil, San Salvador" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+      </div>
+      <div class="space-y-1">
+        <label for="f-status" class="block text-xs font-medium">Estado procesal</label>
+        <select id="f-status" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm">
+          <option value="En trámite">En trámite</option>
+          <option value="Audiencia programada">Audiencia programada</option>
+          <option value="Sentencia">Sentencia</option>
+          <option value="Archivado">Archivado</option>
+        </select>
+      </div>
+      <div class="space-y-1">
+        <label for="f-date" class="block text-xs font-medium">Próxima audiencia</label>
+        <input id="f-date" type="date" required class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm" />
+      </div>
+      <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+        <a href="../../../index.html" class="px-4 py-2 rounded-xl border border-border bg-transparent hover:bg-surface-subtle text-xs font-medium">Cancelar</a>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-primary-contrast hover:bg-primary-hover text-xs font-semibold">Guardar expediente</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var editId = params.get("id");
+    if (editId) {
+      document.getElementById("form-title").textContent = "Editar Expediente: " + editId;
+      document.getElementById("f-id").value = editId;
+    }
+    document.getElementById("standalone-case-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.location.href = "../../../index.html";
+    });
+  </script>
+</body>
+</html>

@@ -3,72 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web-Components — Sistema de Diseño Escalable</title>
-  <link id="active-template-theme" rel="stylesheet" href="./templates/01-corporate-blue/theme.css" />
+  <title>Lexium — Sistema de Diseño Legal SaaS</title>
+  <link rel="icon" type="image/x-icon" href="./templates/04-lexium-legal/assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link id="active-template-theme" rel="stylesheet" href="./templates/04-lexium-legal/theme.css" />
   <link rel="stylesheet" href="./dist/output.css" />
 </head>
 <body class="min-h-screen bg-bg text-text antialiased">
-  <header class="border-b border-border bg-surface">
+  <header class="border-b border-border bg-surface shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-xl font-bold tracking-tight">Sistema de Diseño &amp; Catálogo</h1>
-        <p id="template-description" class="text-sm text-text-muted">Cargando plantilla...</p>
+      <div class="flex items-center gap-3">
+        <img id="template-logo" src="./templates/04-lexium-legal/assets/logo.svg" alt="Logo del sistema" class="w-10 h-10 rounded-md border border-border hidden" />
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Sistema de Diseño &amp; Catálogo</h1>
+          <p id="template-description" class="text-sm text-text-muted">Cargando plantilla...</p>
+        </div>
       </div>
       <div class="flex flex-wrap items-center gap-3">
+        <label for="filter-guide" class="sr-only">Filtrar guía</label>
+        <input id="filter-guide" type="search" placeholder="Filtrar componente o regla..." class="px-3 py-2 rounded-xl border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
         <label for="template-select" class="text-sm font-medium">Plantilla:</label>
-        <select id="template-select" class="px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary"></select>
-        <button id="theme-toggle" type="button" aria-pressed="false" class="px-3 py-2 rounded-md border border-border bg-secondary text-secondary-contrast hover:bg-secondary-hover text-sm font-medium transition">
-          Tema oscuro
-        </button>
+        <select id="template-select" class="px-3 py-2 rounded-xl border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary"></select>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
-    <!-- Tipografía y Paleta -->
-    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
-      <h2 class="text-lg font-semibold">Tipografía y Paleta de Colores</h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="space-y-2">
-          <p class="text-2xl font-bold">Encabezado 2XL (Bold)</p>
-          <p class="text-lg font-semibold">Subtítulo LG (Semibold)</p>
-          <p class="text-base">Texto base de lectura regular.</p>
-          <p class="text-sm text-text-muted">Texto secundario / ayuda (Muted).</p>
-          <p class="text-xs font-mono text-text-muted">Código monoespaciado XS</p>
+  <main class="w-full flex flex-col lg:flex-row min-h-[calc(100vh-73px)]">
+    <!-- Barra lateral izquierda de documentación (full-height en desktop, arriba en móvil) -->
+    <aside aria-label="Documentación de componentes UI" class="w-full lg:w-64 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-border bg-surface p-4 sm:p-5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto space-y-4">
+      <div class="border-b border-border pb-2">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-text-muted">Documentación UI</h2>
+        <p class="text-xs text-text-muted mt-1">Guía de uso de componentes</p>
+      </div>
+      <nav class="flex flex-row flex-wrap lg:flex-col gap-1.5 text-sm">
+        <a href="#lexium-preview-container" class="px-3 py-2 rounded-xl font-medium bg-primary text-primary-contrast hover:bg-primary-hover transition">Lexium (SV)</a>
+        <a href="#cat-textos" class="px-3 py-2 rounded-xl hover:bg-surface-subtle transition">1. Textos y Tipografía</a>
+        <a href="#cat-colores" class="px-3 py-2 rounded-xl hover:bg-surface-subtle transition">2. Paleta de Colores</a>
+        <a href="#cat-botones" class="px-3 py-2 rounded-xl hover:bg-surface-subtle transition">3. Botones y Badges</a>
+        <a href="#cat-inputs" class="px-3 py-2 rounded-xl hover:bg-surface-subtle transition">4. Inputs y Pickers</a>
+        <a href="#cat-tablas" class="px-3 py-2 rounded-xl hover:bg-surface-subtle transition">5. Tablas y Estado Vacío</a>
+        <a href="#cat-mouse-events" class="px-3 py-2 rounded-xl hover:bg-surface-subtle transition">6. Mouse Events</a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
+      <div class="max-w-5xl mx-auto space-y-8">
+      <!-- Vista específica de Lexium (se muestra al seleccionar 04-lexium-legal) -->
+      <section id="lexium-preview-container" hidden></section>
+
+    <!-- 1. Textos y Tipografía -->
+    <section id="cat-textos" data-guide-item="textos tipografia titulos subtitulos parrafos" class="p-6 rounded-2xl border border-border bg-surface shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-border pb-2">
+        <h2 class="text-lg font-semibold">1. Textos y Tipografía</h2>
+        <span class="text-xs text-text-muted">Escala: 24px / 18px / 14px</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-surface-subtle border-l-4 border-success">
+          <p class="font-semibold text-success mb-1">✓ Cuándo usar</p>
+          <p class="text-text-muted">Usa 24px para títulos de vista, 18px para secciones y 14px para lectura base.</p>
         </div>
-        <div class="grid grid-cols-3 gap-3 text-xs">
-          <div class="p-3 rounded-md bg-primary text-primary-contrast font-medium">Primary</div>
-          <div class="p-3 rounded-md bg-secondary text-secondary-contrast font-medium">Secondary</div>
-          <div class="p-3 rounded-md bg-danger text-danger-contrast font-medium">Danger</div>
-          <div class="p-3 rounded-md bg-success text-primary-contrast font-medium">Success</div>
-          <div class="p-3 rounded-md bg-warning text-primary-contrast font-medium">Warning</div>
-          <div class="p-3 rounded-md bg-surface-subtle border border-border text-text font-medium">Surface</div>
+        <div class="p-3 rounded-xl bg-surface-subtle border-l-4 border-danger">
+          <p class="font-semibold text-danger mb-1">✕ Cuándo NO usar</p>
+          <p class="text-text-muted">No uses H1 en tarjetas pequeñas ni redactes párrafos largos en tablas.</p>
         </div>
+      </div>
+      <div class="space-y-2">
+        <p class="text-[24px] font-bold">Título Principal (24px · Bold)</p>
+        <p class="text-[18px] font-semibold">Subtítulo de Sección (18px · Semibold)</p>
+        <p class="text-[14px]">Texto base de lectura regular (14px · Regular).</p>
+        <p class="text-[14px] text-text-muted">Texto secundario / ayuda (14px · Muted).</p>
+        <p class="text-xs font-mono text-text-muted">Código monoespaciado / identificador (EXP-2026-0142)</p>
       </div>
     </section>
 
-    <!-- Botones y Badges -->
-    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
-      <h2 class="text-lg font-semibold">Botones y Badges</h2>
-      <div class="flex flex-wrap gap-3">
-        <button type="button" class="px-4 py-2 rounded-md bg-primary text-primary-contrast hover:bg-primary-hover text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Primary</button>
-        <button type="button" class="px-4 py-2 rounded-md bg-secondary text-secondary-contrast hover:bg-secondary-hover text-sm font-medium">Secondary</button>
-        <button type="button" class="px-4 py-2 rounded-md border border-border bg-transparent hover:bg-surface-subtle text-sm font-medium">Ghost</button>
-        <button type="button" class="px-4 py-2 rounded-md bg-danger text-danger-contrast hover:bg-danger-hover text-sm font-medium">Danger</button>
-        <button type="button" disabled class="px-4 py-2 rounded-md bg-secondary text-text-muted opacity-50 cursor-not-allowed text-sm font-medium">Disabled</button>
+    <!-- 2. Paleta de Colores -->
+    <section id="cat-colores" data-guide-item="colores tokens paleta dorado negro blanco cream" class="p-6 rounded-2xl border border-border bg-surface shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-border pb-2">
+        <h2 class="text-lg font-semibold">2. Paleta de Colores (Clic para copiar token)</h2>
+        <span class="text-xs text-text-muted">Contraste verificado claro / oscuro</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 text-xs">
+        <button type="button" data-copy="var(--color-primary)" class="p-3 rounded-xl bg-primary text-primary-contrast font-medium hover:opacity-90 transition text-left">Primary (Dorado)</button>
+        <button type="button" data-copy="var(--color-secondary)" class="p-3 rounded-xl bg-secondary text-secondary-contrast font-medium hover:opacity-90 transition text-left">Secondary</button>
+        <button type="button" data-copy="var(--color-danger)" class="p-3 rounded-xl bg-danger text-danger-contrast font-medium hover:opacity-90 transition text-left">Danger</button>
+        <button type="button" data-copy="var(--color-success)" class="p-3 rounded-xl bg-success text-white font-medium hover:opacity-90 transition text-left">Success</button>
+        <button type="button" data-copy="var(--color-warning)" class="p-3 rounded-xl bg-warning text-white font-medium hover:opacity-90 transition text-left">Warning</button>
+        <button type="button" data-copy="var(--color-surface-subtle)" class="p-3 rounded-xl bg-surface-subtle border border-border text-text font-medium hover:border-primary transition text-left">Surface Subtle</button>
+      </div>
+    </section>
+
+    <!-- 3. Botones y Badges -->
+    <section id="cat-botones" data-guide-item="botones acciones badges primario secundario ghost danger" class="p-6 rounded-2xl border border-border bg-surface shadow-sm space-y-4">
+      <h2 class="text-lg font-semibold border-b border-border pb-2">3. Botones y Badges</h2>
+      <div class="grid md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-surface-subtle border-l-4 border-success">
+          <p class="font-semibold text-success mb-1">✓ Cuándo usar</p>
+          <p class="text-text-muted">1 botón Primary por vista; Secondary/Ghost para cancelar o acciones discretas; Danger solo para eliminar.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-surface-subtle border-l-4 border-danger">
+          <p class="font-semibold text-danger mb-1">✕ Cuándo NO usar</p>
+          <p class="text-text-muted">No pongas varios botones Primary compitiendo ni uses enlaces estilizados como botón para mutar estado.</p>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="flex flex-wrap gap-3">
+          <button type="button" class="px-4 py-2 rounded-md bg-primary text-primary-contrast hover:bg-primary-hover text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition">Primary</button>
+          <button type="button" class="px-4 py-2 rounded-md bg-secondary text-secondary-contrast hover:bg-secondary-hover text-sm font-medium transition">Secondary</button>
+          <button type="button" class="px-4 py-2 rounded-md bg-danger text-danger-contrast hover:bg-danger-hover text-sm font-medium transition">Danger</button>
+          <button type="button" disabled class="px-4 py-2 rounded-md bg-secondary text-text-muted opacity-50 cursor-not-allowed text-sm font-medium">Disabled</button>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" class="px-4 py-2 rounded-md border border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-contrast text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition">Primary Ghost</button>
+          <button type="button" class="px-4 py-2 rounded-md border border-border text-text bg-transparent hover:bg-secondary hover:text-secondary-contrast text-sm font-medium transition">Secondary Ghost</button>
+          <button type="button" class="px-4 py-2 rounded-md border border-danger text-danger bg-transparent hover:bg-danger hover:text-danger-contrast text-sm font-medium transition">Danger Ghost</button>
+        </div>
       </div>
       <div class="flex flex-wrap gap-2 pt-2">
         <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-subtle border border-border">Neutral</span>
         <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary text-primary-contrast">Activo</span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-success text-primary-contrast">Completado</span>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning text-primary-contrast">Pendiente</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-success text-white">Completado</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning text-white">Pendiente</span>
         <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-danger text-danger-contrast">Error</span>
+      </div>
+      <div id="btn-feedback" class="p-3 rounded-xl bg-surface-subtle border border-border text-xs text-text-muted">
+        Haz clic en un botón para ver su intención semántica.
       </div>
     </section>
 
-    <!-- Inputs y Pickers -->
-    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
-      <h2 class="text-lg font-semibold">Inputs, Combobox y Datepicker</h2>
+    <!-- 4. Inputs y Pickers -->
+    <section id="cat-inputs" data-guide-item="inputs campos formulario combobox datepicker fecha" class="p-6 rounded-2xl border border-border bg-surface shadow-sm space-y-4">
+      <h2 class="text-lg font-semibold border-b border-border pb-2">4. Inputs, Combobox y Datepicker</h2>
+      <div class="grid md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-surface-subtle border-l-4 border-success">
+          <p class="font-semibold text-success mb-1">✓ Cuándo usar</p>
+          <p class="text-text-muted">Input para texto libre; Combobox para listas largas con búsqueda; Datepicker nativo para fechas exactas.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-surface-subtle border-l-4 border-danger">
+          <p class="font-semibold text-danger mb-1">✕ Cuándo NO usar</p>
+          <p class="text-text-muted">No uses Combobox para menos de 5 opciones fijas ni dejes inputs sin &lt;label&gt; visible.</p>
+        </div>
+      </div>
       <div class="grid md:grid-cols-3 gap-4">
         <div class="space-y-1">
           <label for="input-demo" class="block text-sm font-medium">Nombre del sistema</label>
@@ -87,15 +163,15 @@
         </div>
         <div class="space-y-1">
           <label for="date-demo" class="block text-sm font-medium">Datepicker</label>
-          <input id="date-demo" type="date" class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input id="date-demo" type="text" readonly placeholder="Seleccionar fecha..." class="w-full px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
         </div>
       </div>
     </section>
 
-    <!-- Tabla y Registro de Tablas (02-estado-vacio-tabla.md) -->
-    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <h2 class="text-lg font-semibold">Registro de Componentes (Tabla)</h2>
+    <!-- 5. Tabla y Registro de Tablas (02-estado-vacio-tabla.md) -->
+    <section id="cat-tablas" data-guide-item="tablas filas columnas datos estado vacio filtro" class="p-6 rounded-2xl border border-border bg-surface shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-2">
+        <h2 class="text-lg font-semibold">5. Tablas y Estado Vacío</h2>
         <div class="flex items-center gap-2">
           <label for="table-search" class="sr-only">Buscar en tabla</label>
           <input id="table-search" type="search" placeholder="Buscar componente o estado..." class="px-3 py-2 rounded-md border border-border bg-surface text-text text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
@@ -117,19 +193,19 @@
             <tr data-row>
               <td class="px-4 py-3 font-medium">Botón Primario</td>
               <td class="px-4 py-3 text-text-muted">Acciones</td>
-              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-primary-contrast">Listo</span></td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-white">Listo</span></td>
               <td class="px-4 py-3 font-mono text-xs">v1.0</td>
             </tr>
             <tr data-row>
               <td class="px-4 py-3 font-medium">Combobox</td>
               <td class="px-4 py-3 text-text-muted">Pickers</td>
-              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-primary-contrast">Listo</span></td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-white">Listo</span></td>
               <td class="px-4 py-3 font-mono text-xs">v1.0</td>
             </tr>
             <tr data-row>
               <td class="px-4 py-3 font-medium">Datepicker</td>
               <td class="px-4 py-3 text-text-muted">Pickers</td>
-              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-primary-contrast">Listo</span></td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-success text-white">Listo</span></td>
               <td class="px-4 py-3 font-mono text-xs">v1.0</td>
             </tr>
             <tr data-row>
@@ -151,15 +227,40 @@
       </div>
     </section>
 
-    <!-- Iconos -->
-    <section class="p-6 rounded-lg border border-border bg-surface space-y-4">
-      <h2 class="text-lg font-semibold">Galería de Iconos (SVG Inline)</h2>
-      <div id="icons-gallery" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3"></div>
+    <!-- 6. Mouse Events & Estados Interactivos -->
+    <section id="cat-mouse-events" class="p-6 rounded-2xl border border-border bg-surface shadow-sm space-y-4">
+      <h2 class="text-lg font-semibold border-b border-border pb-2">6. Mouse Events &amp; Estados Interactivos</h2>
+      <div class="grid sm:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-xl border border-border bg-surface-subtle hover:border-primary hover:shadow-md transition cursor-pointer">
+          <p class="font-semibold">Hover &amp; Elevation</p>
+          <p class="text-xs text-text-muted mt-1">Pasa el mouse para resaltar el borde dorado y elevar la tarjeta.</p>
+        </div>
+        <button type="button" class="text-left p-4 rounded-xl border border-border bg-surface-subtle active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition">
+          <p class="font-semibold">Active &amp; Focus Ring</p>
+          <p class="text-xs text-text-muted mt-1">Haz clic o usa Tab para ver la compresión (active) y anillo de foco.</p>
+        </button>
+        <div class="p-4 rounded-xl border border-border bg-surface-subtle opacity-60 cursor-not-allowed">
+          <p class="font-semibold">Disabled / No-Drop</p>
+          <p class="text-xs text-text-muted mt-1">Estado bloqueado con cursor not-allowed y opacidad reducida.</p>
+        </div>
+      </div>
     </section>
+      </div>
+    </div>
   </main>
+
+  <!-- Botón flotante de tema abajo a la derecha -->
+  <button id="theme-toggle" type="button" aria-pressed="false" class="fixed bottom-6 right-6 z-40 px-4 py-2.5 rounded-full border border-border bg-secondary text-secondary-contrast hover:bg-secondary-hover shadow-lg text-sm font-medium transition">
+    Tema oscuro
+  </button>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-6 z-50 px-4 py-2.5 rounded-xl bg-secondary text-secondary-contrast shadow-lg text-xs font-medium opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></div>
 
   <script src="./templates/registry.js"></script>
   <script src="./src/icons.js"></script>
+  <script src="./src/datepicker.js"></script>
+  <script src="./src/input-enhancements.js"></script>
+  <script src="./templates/04-lexium-legal/components/lexium-panel.js"></script>
   <script src="./src/main.js"></script>
 </body>
 </html>
