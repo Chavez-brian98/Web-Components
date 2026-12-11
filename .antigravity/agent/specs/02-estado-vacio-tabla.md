@@ -6,7 +6,7 @@ Mostrar un estado vacío claro cuando una tabla no tiene filas o el filtro no de
 ## 2. Alcance y archivos permitidos
 - **Incluido:** Fila/bloque de estado vacío en la tabla del catálogo y filtro rápido por texto.
 - **Excluido:** Ordenamiento multi-columna, paginación o persistencia en backend.
-- **Archivos objetivo:** `index.js`, CSS del catálogo, `.antigravity/FrontEnd/01_INSTRUCCIONES.md`.
+- **Archivos objetivo:** `src/main.js`, `index.html` (compatibilidad legacy en `index.js`), CSS del catálogo (`templates/*/theme.css`, `dist/output.css`), `.antigravity/agent/specs/01_INSTRUCCIONES.md`.
 
 ## 3. Tokens, UI y estados
 - **Tokens / estilos a usar:** `--color-surface`, `--color-border`, `--color-text-muted`, `--space-4`, `--space-6`, `--radius-md`.

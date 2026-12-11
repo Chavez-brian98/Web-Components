@@ -1,44 +1,81 @@
 :root {
   --color-bg: #f6f3ed;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f8f8f8;
+  --color-surface-subtle: #f4f0e8;
   --color-border: #e2dcd0;
   --color-text: #18181b;
-  --color-text-muted: #64605a;
+  --color-text-muted: #57534e;
+
   --color-primary: #c9a227;
   --color-primary-hover: #b38e1d;
   --color-primary-contrast: #18181b;
+  --color-primary-text: #7a5c00;
+
   --color-secondary: #18181b;
   --color-secondary-hover: #27272a;
   --color-secondary-contrast: #faf8f5;
+
   --color-danger: #dc2626;
   --color-danger-hover: #b91c1c;
   --color-danger-contrast: #ffffff;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-danger-text: #b91c1c;
+
+  /* WCAG AA >= 4.5:1 con texto blanco (#ffffff -> 5.02:1) en badges pequeños */
+  --color-success: #15803d;
+  --color-success-contrast: #ffffff;
+  --color-success-text: #166534;
+
+  --color-warning: #b45309;
+  --color-warning-contrast: #ffffff;
+  --color-warning-text: #92400e;
+
+  --color-canvas-light: #ffffff;
+  --color-canvas-dark: #121215;
+
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
+
+  --shadow-card: 0 1px 3px 0 rgba(24, 24, 27, 0.04), 0 1px 2px -1px rgba(24, 24, 27, 0.04);
+  --shadow-elevated: 0 14px 30px -8px rgba(24, 24, 27, 0.12), 0 4px 10px -4px rgba(24, 24, 27, 0.06);
 }
 
 [data-theme="dark"] {
   --color-bg: #121215;
   --color-surface: #1b1b1f;
-  --color-surface-subtle: #25252b;
-  --color-border: #32323a;
+  --color-surface-subtle: #24242a;
+  --color-border: #32323b;
   --color-text: #f5f3ef;
-  --color-text-muted: #a1a1aa;
+  --color-text-muted: #a8a49d;
+
   --color-primary: #e0be53;
   --color-primary-hover: #ebd078;
   --color-primary-contrast: #121215;
+  --color-primary-text: #ebd078;
+
   --color-secondary: #f5f3ef;
   --color-secondary-hover: #e5e0d5;
   --color-secondary-contrast: #121215;
-  --color-danger: #ef4444;
-  --color-danger-hover: #f87171;
+
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
   --color-danger-contrast: #ffffff;
+  --color-danger-text: #f87171;
+
   --color-success: #22c55e;
+  --color-success-contrast: #052e16;
+  --color-success-text: #4ade80;
+
   --color-warning: #f59e0b;
+  --color-warning-contrast: #121215;
+  --color-warning-text: #fbbf24;
+
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 1px 2px -1px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 18px 36px -8px rgba(0, 0, 0, 0.55), 0 6px 14px -4px rgba(0, 0, 0, 0.4);
 }

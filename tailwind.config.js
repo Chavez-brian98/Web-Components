@@ -2,6 +2,7 @@
 module.exports = {
   content: [
     "./index.html",
+    "./index.js",
     "./src/**/*.js",
     "./templates/**/*.{html,js}"
   ],
@@ -18,7 +19,8 @@ module.exports = {
         primary: {
           DEFAULT: "var(--color-primary)",
           hover: "var(--color-primary-hover)",
-          contrast: "var(--color-primary-contrast)"
+          contrast: "var(--color-primary-contrast)",
+          text: "var(--color-primary-text)"
         },
         secondary: {
           DEFAULT: "var(--color-secondary)",
@@ -28,10 +30,21 @@ module.exports = {
         danger: {
           DEFAULT: "var(--color-danger)",
           hover: "var(--color-danger-hover)",
-          contrast: "var(--color-danger-contrast)"
+          contrast: "var(--color-danger-contrast)",
+          text: "var(--color-danger-text)"
         },
-        success: "var(--color-success)",
-        warning: "var(--color-warning)"
+        success: {
+          DEFAULT: "var(--color-success)",
+          contrast: "var(--color-success-contrast)",
+          text: "var(--color-success-text)"
+        },
+        warning: {
+          DEFAULT: "var(--color-warning)",
+          contrast: "var(--color-warning-contrast)",
+          text: "var(--color-warning-text)"
+        },
+        "canvas-light": "var(--color-canvas-light)",
+        "canvas-dark": "var(--color-canvas-dark)"
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -41,6 +54,10 @@ module.exports = {
         sm: "var(--radius-sm)",
         md: "var(--radius-md)",
         lg: "var(--radius-lg)"
+      },
+      boxShadow: {
+        card: "var(--shadow-card)",
+        elevated: "var(--shadow-elevated)"
       }
     }
   },

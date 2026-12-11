@@ -3,6 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body,
+  header,
+  aside,
+  section,
+  article,
+  input,
+  select,
+  button,
+  table,
+  th,
+  td {
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
@@ -19,5 +37,11 @@
   h2 {
     font-size: 18px;
     line-height: 1.35;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
   }
 }

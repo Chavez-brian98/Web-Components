@@ -1,18 +1,24 @@
 # GEMINI.md — Reglas Globales y Enrutamiento de Specs
 
-Este repositorio (`Web-Components`) sigue un flujo **Spec-Driven Design (SDD)** con HTML, CSS y JavaScript vanilla. Ninguna implementación o ajuste relevante debe iniciarse sin leer primero las especificaciones correspondientes.
+Este repositorio (`Web-Components`) sigue un flujo **Spec-Driven Design (SDD)** con **HTML, JavaScript vanilla y Tailwind CSS** (compilado estáticamente en `dist/output.css` para compatibilidad total con **GitHub Pages**). Ninguna implementación o ajuste relevante debe iniciarse sin leer primero las especificaciones correspondientes.
 
 ## Lectura obligatoria al iniciar
 1. Lee `.antigravity/agent/specs/01_INSTRUCCIONES.md` para conocer los tokens, componentes, estados y convenciones visuales del catálogo.
-2. Identifica o crea la especificación activa de la tarea antes de editar `index.js`, CSS o HTML.
-3. No inventes librerías externas ni introduzcas frameworks (React, Vue, etc.) salvo que se especifique explícitamente.
+2. Identifica o crea la especificación activa de la tarea antes de editar JS, CSS o HTML.
+3. No introduzcas frameworks o librerías JS externas en runtime (React, Vue, etc.) salvo que se especifique explícitamente; Tailwind CSS se utiliza únicamente como compilador estático (`npm run build`).
 
-## Roles disponibles en `.antigravity/agent/`
-- `ui-ux.md`: Diseño visual, tokens, tipografía, espaciados, estados y accesibilidad del DOM.
-- `qa-funcionalidad.md`: Comportamiento real en JS/DOM, eventos, casos borde, errores y validación funcional.
-- `auditor-instrucciones.md`: Cumplimiento estricto de `GEMINI.md`, `01_INSTRUCCIONES.md` y la spec activa.
-- `seguridad.md`: Verificación de `.gitignore`, ausencia de claves/secretos hardcodeados y archivos sensibles.
-- `supervisor-agentes.md`: Alcance de cada rol, calidad de los handoffs, ausencia de trabajo simulado o incompleto y cierre del ciclo.
+## Roles Senior disponibles en `.antigravity/agent/`
+- `ui-ux.md`: Arquitectura Design Systems, tokens CSS/Tailwind, contraste WCAG AA claro/oscuro, prevención de colisiones de viewport/CLS y accesibilidad de teclado/ARIA.
+- `qa-funcionalidad.md`: Confiabilidad en DOM/JS, estados compuestos (filtro + paginación + CRUD), aritmética de fechas, fugas de memoria/listeners y casos borde extremos.
+- `auditor-instrucciones.md`: Cumplimiento normativo, aislamiento multi-sistema (`templates/`), sincronización de `dist/output.css` y compatibilidad Linux/subpath en GitHub Pages.
+- `seguridad.md`: AppSec frontend (prevención de DOM-based XSS en `innerHTML`, manejo seguro de URLs), higiene de Git/tracking y ausencia de secretos o datos sensibles.
+- `supervisor-agentes.md`: Liderazgo Staff/Principal (`Gemini Neon Medio`), auditoría Zero-Trust de evidencia/handoffs y Definition of Done antes de integrar.
+
+## Estándar Senior Transversal (Puntos ciegos obligatorios)
+- **Contraste en ambos modos:** Fondos claros → texto oscuro; fondos oscuros → texto claro (tanto en `:root` como en `[data-theme="dark"]`).
+- **Tailwind vs `[hidden]`:** Usar la clase `.hidden` de Tailwind en lugar de mezclar el atributo HTML `hidden` con utilidades `flex`/`grid`.
+- **Seguridad DOM:** Escapar o usar `textContent` al renderizar entradas de usuario o parámetros URL (cero DOM XSS).
+- **GitHub Pages Ready:** Rutas siempre relativas (`./` o `../`), coincidencia exacta de mayúsculas/minúsculas en nombres de archivos (Linux case-sensitive), `.nojekyll` presente y `npm run build` ejecutado antes de cerrar cambios visuales.
 
 ## Regla de ejecución
 - Trabaja por fases o roles explícitos.
@@ -27,8 +33,9 @@ Cada agente tiene un perfil de modelo recomendado según la complejidad de la ta
 | :--- | :--- | :--- | :--- |
 | `ui-ux.md` | Ajuste de tokens, espaciados o estados menores | Nuevo componente o refactor de layout/estados | Sistema complejo de temas, accesibilidad o rediseño mayor |
 | `qa-funcionalidad.md` | Verificación simple de un evento o estado | Flujos interactivos, combobox/tablas y casos borde | Depuración de fallos intermitentes, regresiones o múltiples módulos |
-| `auditor-instrucciones.md` | Checklist de reglas básicas y presencia de spec | Auditoría completa contra `GEMINI.md`, `01_INSTRUCCIONES.md` y spec | Conflictos normativos, excepciones de arquitectura o cambios críticos |
-| `supervisor-agentes.md` | Handoff directo sin incidencias | Revisión cruzada de 2-3 roles con ajustes menores | Desempate entre agentes, bloqueos graves o cierre de releases/hitos |
+| `auditor-instrucciones.md` | Checklist de reglas básicas y presencia de spec | Auditoría completa contra `GEMINI.md`, `01_INSTRUCCIONES.md`, build y rutas GitHub Pages | Conflictos normativos, excepciones de arquitectura o migraciones multi-sistema |
+| `seguridad.md` | Revisión rápida de `.gitignore` y archivos nuevos | Auditoría de DOM XSS (`innerHTML`), parámetros URL y tracking de Git | Mitigación de vulnerabilidades activas, exposición de secretos o limpieza de historial |
+| `supervisor-agentes.md` | Handoff directo con evidencia verificada | Revisión cruzada de 3-4 roles y validación de Definition of Done | Desempate técnico entre agentes, bloqueos críticos o cierre de releases/hitos |
 
 ### Regla de transparencia de modelo
 - Al iniciar un turno de rol, indica brevemente el **nivel de complejidad detectado** (`Baja`, `Media` o `Alta`) y el **perfil de modelo** con el que estás operando.

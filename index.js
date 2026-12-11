@@ -4,7 +4,7 @@
   const searchInput = document.getElementById('table-search');
   const clearButton = document.getElementById('clear-search');
   const emptyClearButton = document.getElementById('empty-clear-search');
-  const tableBody = document.getElementById('table-body');
+  const tableBody = document.getElementById('catalog-table-body') || document.getElementById('table-body');
   const emptyRow = document.getElementById('table-empty-row');
 
   function applyTheme(theme) {
@@ -17,7 +17,7 @@
 
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', String(isDark));
-      themeToggle.textContent = isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+      themeToggle.textContent = isDark ? 'Tema claro' : 'Tema oscuro';
     }
   }
 
@@ -40,13 +40,16 @@
     rows.forEach((row) => {
       const text = (row.textContent || '').trim().replace(/\s+/g, ' ').toLowerCase();
       const matches = query === '' || text.includes(query);
-      row.hidden = !matches;
+      row.classList.toggle('hidden', !matches);
       if (matches) {
         visibleCount += 1;
       }
     });
 
-    emptyRow.hidden = visibleCount > 0;
+    emptyRow.classList.toggle('hidden', visibleCount > 0);
+    if (clearButton) {
+      clearButton.classList.toggle('hidden', query.length === 0);
+    }
   }
 
   function clearFilter() {
